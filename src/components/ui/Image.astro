@@ -1,0 +1,36 @@
+---
+import { Image as AstroImage, type ImageMetadata } from 'astro:assets';
+
+interface Props {
+	src: ImageMetadata | string;
+	alt: string;
+	aspectRatio?: string;
+	radius?: boolean;
+	priority?: boolean;
+	class?: string;
+	width?: number;
+	height?: number;
+}
+
+const {
+	src,
+	alt,
+	aspectRatio,
+	radius = true,
+	priority = false,
+	class: className,
+	width,
+	height
+} = Astro.props;
+---
+
+<AstroImage
+	src={src}
+	alt={alt}
+	width={width}
+	height={height}
+	loading={priority ? 'eager' : 'lazy'}
+	fetchpriority={priority ? 'high' : 'auto'}
+	class:list={['w-full object-cover', radius && 'rounded-[--radius]', className]}
+	style={aspectRatio ? `aspect-ratio: ${aspectRatio}` : undefined}
+/>

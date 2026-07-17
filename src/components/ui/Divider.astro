@@ -1,0 +1,17 @@
+---
+interface Props {
+	orientation?: 'horizontal' | 'vertical';
+	class?: string;
+}
+
+const { orientation = 'horizontal', class: className } = Astro.props;
+
+const orientationClass =
+	orientation === 'vertical' ? 'h-full w-px' : 'h-px w-full';
+---
+
+<hr
+	class:list={['border-0 bg-[color:var(--color-border)]', orientationClass, className]}
+	role="separator"
+	aria-orientation={orientation}
+/>

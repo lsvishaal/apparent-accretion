@@ -1,0 +1,25 @@
+---
+interface Props {
+	shadow?: 'none' | 'sm' | 'md' | 'lg';
+	class?: string;
+}
+
+const { shadow = 'sm', class: className } = Astro.props;
+
+const shadowClass = {
+	none: '',
+	sm: 'shadow-[var(--shadow-sm)]',
+	md: 'shadow-[var(--shadow-md)]',
+	lg: 'shadow-[var(--shadow-lg)]'
+}[shadow];
+---
+
+<div
+	class:list={[
+		'rounded-[--radius] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6',
+		shadowClass,
+		className
+	]}
+>
+	<slot />
+</div>

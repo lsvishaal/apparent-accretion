@@ -1,0 +1,48 @@
+---
+interface Props {
+	columns?: number | { base?: number; md?: number; lg?: number };
+	gap?: 'sm' | 'md' | 'lg';
+	class?: string;
+}
+
+const { columns = 1, gap = 'md', class: className } = Astro.props;
+
+const cols = typeof columns === 'number' ? { base: columns } : columns;
+
+const colsClassMap: Record<number, string> = {
+	1: 'grid-cols-1',
+	2: 'grid-cols-2',
+	3: 'grid-cols-3',
+	4: 'grid-cols-4'
+};
+
+const mdColsClassMap: Record<number, string> = {
+	1: 'md:grid-cols-1',
+	2: 'md:grid-cols-2',
+	3: 'md:grid-cols-3',
+	4: 'md:grid-cols-4'
+};
+
+const lgColsClassMap: Record<number, string> = {
+	1: 'lg:grid-cols-1',
+	2: 'lg:grid-cols-2',
+	3: 'lg:grid-cols-3',
+	4: 'lg:grid-cols-4'
+};
+
+const columnsClass = [
+	cols.base ? colsClassMap[cols.base] : '',
+	cols.md ? mdColsClassMap[cols.md] : '',
+	cols.lg ? lgColsClassMap[cols.lg] : ''
+].join(' ');
+
+const gapClass = {
+	sm: 'gap-2',
+	md: 'gap-4',
+	lg: 'gap-8'
+}[gap];
+---
+
+<div class:list={['grid', columnsClass, gapClass, className]}>
+	<slot />
+</div>

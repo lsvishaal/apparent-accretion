@@ -1,0 +1,37 @@
+---
+interface Props {
+	label: string;
+	id: string;
+	placeholder?: string;
+	required?: boolean;
+	hint?: string;
+	rows?: number;
+	class?: string;
+}
+
+const {
+	label,
+	id,
+	placeholder,
+	required = false,
+	hint,
+	rows = 4,
+	class: className
+} = Astro.props;
+---
+
+<div class:list={['flex flex-col gap-2', className]}>
+	<label for={id} class="text-sm text-[color:var(--color-text)]">
+		{label}
+		{required && <span aria-hidden="true" class="text-[color:var(--color-accent)]">*</span>}
+	</label>
+	<textarea
+		id={id}
+		name={id}
+		placeholder={placeholder}
+		required={required}
+		rows={rows}
+		class="rounded-[--radius] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-4 py-3 text-[color:var(--color-text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-accent)]"
+	></textarea>
+	{hint && <p class="text-sm text-[color:var(--color-muted)]">{hint}</p>}
+</div>
