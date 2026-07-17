@@ -5,9 +5,15 @@ import Section from '../components/ui/Section.astro';
 ---
 
 <Layout title="Premium Astro Business Starter">
-	<Section spacing="lg">
+	<Section spacing="lg" class="flex min-h-[60vh] items-center">
 		<Container>
-			<h1 class="text-4xl text-[color:var(--color-text)]">Foundation is in place.</h1>
+			<div class="mx-auto max-w-2xl text-center">
+				<h1 class="text-4xl text-[color:var(--color-text)] md:text-5xl">Foundation is in place.</h1>
+				<p class="mt-4 text-lg text-[color:var(--color-muted)]">
+					Homepage content lands in a later phase — this is a placeholder to verify the layout
+					system.
+				</p>
+			</div>
 		</Container>
 	</Section>
 </Layout>
