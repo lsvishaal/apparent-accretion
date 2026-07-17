@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/layout/PageHeader.astro';
+import Section from '../components/ui/Section.astro';
+import Container from '../components/ui/Container.astro';
+import Input from '../components/ui/Input.astro';
+import Textarea from '../components/ui/Textarea.astro';
+import Button from '../components/ui/Button.astro';
+import { site } from '../data/site.ts';
+---
+
+<Layout title={`Reservations — ${site.name}`} description={`Book a table at ${site.name}.`}>
+	<PageHeader title="Reserve a table" subtitle="We'll confirm by email or phone within a day." />
+
+	<Section spacing="lg" background="background">
+		<Container>
+			<form id="reservation-form" class="mx-auto flex max-w-xl flex-col gap-4">
+				<Input id="reservation-name" label="Name" placeholder="Jane Doe" required />
+				<Input id="reservation-email" label="Email" type="email" placeholder="jane@example.com" required />
+				<Input id="reservation-phone" label="Phone" type="tel" placeholder={site.phone} />
+				<div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+					<Input id="reservation-date" label="Date" type="date" required />
+					<Input id="reservation-time" label="Time" type="time" required />
+					<Input id="reservation-party" label="Party size" type="number" placeholder="2" required />
+				</div>
+				<Textarea id="reservation-notes" label="Notes" placeholder="Allergies, special occasions, seating preferences" hint="Optional" />
+				<Button type="submit">Request Reservation</Button>
+				<p id="reservation-success" role="status" hidden class="text-[color:var(--color-accent)]">
+					Thanks — we've received your request and will confirm shortly.
+				</p>
+			</form>
+		</Container>
+	</Section>
+</Layout>
+
+<script>
+	const form = document.getElementById('reservation-form') as HTMLFormElement | null;
+	const success = document.getElementById('reservation-success');
+
+	form?.addEventListener('submit', (event) => {
+		event.preventDefault();
+		form.hidden = true;
+		if (success) success.hidden = false;
+	});
+</script>

@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/layout/PageHeader.astro';
+import Section from '../components/ui/Section.astro';
+import Container from '../components/ui/Container.astro';
+import Heading from '../components/ui/Heading.astro';
+import Stack from '../components/ui/Stack.astro';
+import Divider from '../components/ui/Divider.astro';
+import { menu } from '../data/menu.ts';
+import { site } from '../data/site.ts';
+---
+
+<Layout title={`Menu — ${site.name}`} description={`Seasonal Mediterranean dishes at ${site.name}.`}>
+	<PageHeader title="Menu" subtitle="Seasonal, and subject to change with what's good that week." />
+
+	<Section spacing="lg" background="background">
+		<Container>
+			<Stack gap="lg" class="mx-auto max-w-2xl">
+				{
+					menu.map((category, categoryIndex) => (
+						<>
+							<div>
+								<Heading level={2} size="md" data-animate>
+									{category.category}
+								</Heading>
+								<Stack gap="md" class="mt-6">
+									{category.items.map((item) => (
+										<div class="flex items-baseline justify-between gap-4">
+											<div>
+												<p class="font-medium text-[color:var(--color-text)]">{item.name}</p>
+												<p class="text-sm text-[color:var(--color-muted)]">{item.description}</p>
+											</div>
+											<p class="whitespace-nowrap text-[color:var(--color-accent)]">{item.price}</p>
+										</div>
+									))}
+								</Stack>
+							</div>
+							{categoryIndex < menu.length - 1 && <Divider />}
+						</>
+					))
+				}
+			</Stack>
+		</Container>
+	</Section>
+</Layout>

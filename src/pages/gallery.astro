@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/layout/PageHeader.astro';
+import Section from '../components/ui/Section.astro';
+import Container from '../components/ui/Container.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import { site } from '../data/site.ts';
+---
+
+<Layout title={`Gallery — ${site.name}`} description={`A look inside ${site.name}.`}>
+	<PageHeader title="Gallery" subtitle="A few moments from the dining room and kitchen." />
+
+	<Section spacing="lg" background="background">
+		<Container width="wide">
+			<Gallery />
+		</Container>
+	</Section>
+</Layout>

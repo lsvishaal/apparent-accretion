@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/layout/PageHeader.astro';
+import Section from '../components/ui/Section.astro';
+import Container from '../components/ui/Container.astro';
+import FAQ from '../components/sections/FAQ.astro';
+import { site } from '../data/site.ts';
+---
+
+<Layout title={`FAQ — ${site.name}`} description={`Answers to common questions about ${site.name}.`}>
+	<PageHeader title="Frequently asked questions" />
+
+	<Section spacing="lg" background="background">
+		<Container>
+			<FAQ />
+		</Container>
+	</Section>
+</Layout>

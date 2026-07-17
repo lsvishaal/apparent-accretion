@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/layout/PageHeader.astro';
+import Section from '../components/ui/Section.astro';
+import Container from '../components/ui/Container.astro';
+import Features from '../components/sections/Features.astro';
+import { site } from '../data/site.ts';
+---
+
+<Layout title={`About — ${site.name}`} description={`The story behind ${site.name}.`}>
+	<PageHeader title="Our story" subtitle={`How ${site.name} came to be.`} />
+
+	<Section spacing="lg" background="background">
+		<Container>
+			<div class="mx-auto max-w-2xl space-y-4 text-[color:var(--color-text)]">
+				<p>
+					{site.name} started as a single table on a family's back porch, overlooking the water
+					where our fish is still caught each morning. What began as Sunday dinners for friends
+					grew, slowly and on its own terms, into the dining room you're sitting in today.
+				</p>
+				<p>
+					We cook the way our grandparents did — simply, seasonally, and without much fuss.
+					Nothing on the menu is complicated for the sake of it. If a dish needs six ingredients,
+					it gets six. If it needs two, it gets two.
+				</p>
+				<p>
+					{site.tagline} That's the whole idea, really.
+				</p>
+			</div>
+		</Container>
+	</Section>
+
+	<Section spacing="lg" background="surface">
+		<Container width="wide">
+			<Features />
+		</Container>
+	</Section>
+</Layout>
