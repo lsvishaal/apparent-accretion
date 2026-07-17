@@ -1,9 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Container from '../components/ui/Container.astro';
+import Section from '../components/ui/Section.astro';
 ---
 
 <Layout title="Premium Astro Business Starter">
-	<main class="flex min-h-screen items-center justify-center px-4">
-		<h1 class="text-4xl text-[color:var(--color-text)]">Foundation is in place.</h1>
-	</main>
+	<Section spacing="lg">
+		<Container>
+			<h1 class="text-4xl text-[color:var(--color-text)]">Foundation is in place.</h1>
+		</Container>
+	</Section>
 </Layout>

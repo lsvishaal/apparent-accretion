@@ -1,0 +1,24 @@
+---
+interface Props {
+	spacing?: 'sm' | 'md' | 'lg';
+	background?: 'background' | 'surface';
+	class?: string;
+}
+
+const { spacing = 'md', background = 'background', class: className } = Astro.props;
+
+const spacingClass = {
+	sm: 'py-8 md:py-12',
+	md: 'py-12 md:py-16',
+	lg: 'py-16 md:py-24'
+}[spacing];
+
+const backgroundClass = {
+	background: 'bg-[color:var(--color-background)]',
+	surface: 'bg-[color:var(--color-surface)]'
+}[background];
+---
+
+<section class:list={[spacingClass, backgroundClass, className]}>
+	<slot />
+</section>

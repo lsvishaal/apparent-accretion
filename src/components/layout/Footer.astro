@@ -1,0 +1,40 @@
+---
+import Container from '../ui/Container.astro';
+import { navLinks } from '../../data/nav.ts';
+
+interface Props {
+	siteName?: string;
+}
+
+const { siteName = 'Restaurant' } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-[color:var(--color-border)] bg-[color:var(--color-surface)]">
+	<Container width="wide">
+		<div class="flex flex-col items-center gap-6 py-12 md:flex-row md:justify-between">
+			<p class="font-[family-name:var(--font-heading)] text-lg text-[color:var(--color-text)]">
+				{siteName}
+			</p>
+
+			<ul class="flex flex-wrap items-center justify-center gap-6">
+				{
+					navLinks.map((link) => (
+						<li>
+							<a
+								href={link.href}
+								class="text-sm text-[color:var(--color-muted)] transition-colors hover:text-[color:var(--color-accent)]"
+							>
+								{link.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+
+			<p class="text-sm text-[color:var(--color-muted)]">
+				&copy; {year} {siteName}. All rights reserved.
+			</p>
+		</div>
+	</Container>
+</footer>
