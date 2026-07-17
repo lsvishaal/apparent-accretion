@@ -8,8 +8,18 @@ import Section from '../components/ui/Section.astro';
 	<Section spacing="lg" class="flex min-h-[60vh] items-center">
 		<Container>
 			<div class="mx-auto max-w-2xl text-center">
-				<h1 class="text-4xl text-[color:var(--color-text)] md:text-5xl">Foundation is in place.</h1>
-				<p class="mt-4 text-lg text-[color:var(--color-muted)]">
+				<h1
+					data-animate
+					class="text-4xl text-[color:var(--color-text)] md:text-5xl"
+					transition:name="hero-heading"
+				>
+					Foundation is in place.
+				</h1>
+				<p
+					data-animate
+					style="transition-delay: 0.1s"
+					class="mt-4 text-lg text-[color:var(--color-muted)]"
+				>
 					Homepage content lands in a later phase — this is a placeholder to verify the layout
 					system.
 				</p>
