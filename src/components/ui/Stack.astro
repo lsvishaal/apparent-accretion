@@ -8,7 +8,15 @@ interface Props {
 	class?: string;
 }
 
-const { direction = 'column', gap = 'md', align, justify, wrap = true, class: className } = Astro.props;
+const {
+	direction = 'column',
+	gap = 'md',
+	align,
+	justify,
+	wrap = true,
+	class: className,
+	...rest
+} = Astro.props;
 
 const directionClass = direction === 'row' ? 'flex-row' : 'flex-col';
 const wrapClass = direction === 'row' && wrap ? 'flex-wrap' : '';
@@ -38,6 +46,9 @@ const justifyClass = justify
 	: '';
 ---
 
-<div class:list={['flex', directionClass, wrapClass, gapClass, alignClass, justifyClass, className]}>
+<div
+	class:list={['flex', directionClass, wrapClass, gapClass, alignClass, justifyClass, className]}
+	{...rest}
+>
 	<slot />
 </div>

@@ -1,0 +1,45 @@
+---
+import Grid from '../ui/Grid.astro';
+import Stack from '../ui/Stack.astro';
+import Heading from '../ui/Heading.astro';
+import Input from '../ui/Input.astro';
+import Textarea from '../ui/Textarea.astro';
+import Button from '../ui/Button.astro';
+import { site } from '../../data/site.ts';
+---
+
+<Grid columns={{ base: 1, md: 2 }} gap="lg">
+	<Stack gap="md">
+		<Heading level={2} size="md">Visit us</Heading>
+		<p class="text-[color:var(--color-muted)]">{site.address}</p>
+		<p class="text-[color:var(--color-muted)]">
+			<a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`} class="hover:text-[color:var(--color-accent)]">
+				{site.phone}
+			</a>
+		</p>
+		<p class="text-[color:var(--color-muted)]">
+			<a href={`mailto:${site.email}`} class="hover:text-[color:var(--color-accent)]">{site.email}</a>
+		</p>
+	</Stack>
+
+	<form id="contact-form" class="flex flex-col gap-4">
+		<Input id="contact-name" label="Name" placeholder="Jane Doe" required />
+		<Input id="contact-email" label="Email" type="email" placeholder="jane@example.com" required />
+		<Textarea id="contact-message" label="Message" placeholder="How can we help?" required />
+		<Button type="submit">Send Message</Button>
+		<p id="contact-success" role="status" hidden class="text-[color:var(--color-accent)]">
+			Thanks — we'll be in touch soon.
+		</p>
+	</form>
+</Grid>
+
+<script>
+	const form = document.getElementById('contact-form') as HTMLFormElement | null;
+	const success = document.getElementById('contact-success');
+
+	form?.addEventListener('submit', (event) => {
+		event.preventDefault();
+		form.hidden = true;
+		if (success) success.hidden = false;
+	});
+</script>

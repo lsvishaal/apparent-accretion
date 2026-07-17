@@ -4,7 +4,7 @@ interface Props {
 	class?: string;
 }
 
-const { shadow = 'sm', class: className } = Astro.props;
+const { shadow = 'sm', class: className, ...rest } = Astro.props;
 
 const shadowClass = {
 	none: '',
@@ -20,6 +20,7 @@ const shadowClass = {
 		shadowClass,
 		className
 	]}
+	{...rest}
 >
 	<slot />
 </div>

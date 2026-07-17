@@ -1,0 +1,13 @@
+---
+import Grid from '../ui/Grid.astro';
+import Image from '../ui/Image.astro';
+import { galleryPhotos } from '../../data/gallery.ts';
+---
+
+<Grid columns={{ base: 1, md: 3 }} gap="md">
+	{
+		galleryPhotos.map((photo) => (
+			<Image src={photo.src} alt={photo.alt} aspectRatio="4/3" class="h-full" />
+		))
+	}
+</Grid>

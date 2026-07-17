@@ -5,7 +5,7 @@ interface Props {
 	class?: string;
 }
 
-const { spacing = 'md', background = 'background', class: className } = Astro.props;
+const { spacing = 'md', background = 'background', class: className, ...rest } = Astro.props;
 
 const spacingClass = {
 	sm: 'py-8 md:py-12',
@@ -19,6 +19,6 @@ const backgroundClass = {
 }[background];
 ---
 
-<section class:list={[spacingClass, backgroundClass, className]}>
+<section class:list={[spacingClass, backgroundClass, className]} {...rest}>
 	<slot />
 </section>

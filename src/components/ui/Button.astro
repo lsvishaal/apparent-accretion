@@ -7,7 +7,14 @@ interface Props {
 	class?: string;
 }
 
-const { variant = 'primary', size = 'md', href, type = 'button', class: className } = Astro.props;
+const {
+	variant = 'primary',
+	size = 'md',
+	href,
+	type = 'button',
+	class: className,
+	...rest
+} = Astro.props;
 
 const base =
 	'inline-flex items-center justify-center rounded-[--radius] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-accent)]';
@@ -33,6 +40,7 @@ const Tag = href ? 'a' : 'button';
 	href={href}
 	type={href ? undefined : type}
 	class:list={[base, variantClass, sizeClass, className]}
+	{...rest}
 >
 	<slot />
 </Tag>

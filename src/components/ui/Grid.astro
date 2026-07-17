@@ -5,7 +5,7 @@ interface Props {
 	class?: string;
 }
 
-const { columns = 1, gap = 'md', class: className } = Astro.props;
+const { columns = 1, gap = 'md', class: className, ...rest } = Astro.props;
 
 const cols = typeof columns === 'number' ? { base: columns } : columns;
 
@@ -43,6 +43,6 @@ const gapClass = {
 }[gap];
 ---
 
-<div class:list={['grid', columnsClass, gapClass, className]}>
+<div class:list={['grid', columnsClass, gapClass, className]} {...rest}>
 	<slot />
 </div>

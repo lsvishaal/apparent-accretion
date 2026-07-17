@@ -4,11 +4,15 @@ interface Props {
 	class?: string;
 }
 
-const { width = 'content', class: className } = Astro.props;
+const { width = 'content', class: className, ...rest } = Astro.props;
 
 const maxWidth = width === 'full' ? 'none' : `var(--container-${width})`;
 ---
 
-<div class:list={['mx-auto px-4 md:px-6', className]} style={`max-width: ${maxWidth}`}>
+<div
+	class:list={['mx-auto px-4 md:px-6', className]}
+	{...rest}
+	style={`max-width: ${maxWidth}`}
+>
 	<slot />
 </div>

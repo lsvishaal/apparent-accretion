@@ -14,7 +14,7 @@ const sizeForLevel: Record<number, 'sm' | 'md' | 'lg' | 'xl'> = {
 	6: 'sm'
 };
 
-const { level, size = sizeForLevel[level], class: className } = Astro.props;
+const { level, size = sizeForLevel[level], class: className, ...rest } = Astro.props;
 
 const sizeClass = {
 	sm: 'text-xl md:text-2xl',
@@ -28,6 +28,7 @@ const Tag = `h${level}`;
 
 <Tag
 	class:list={['font-[family-name:var(--font-heading)] text-[color:var(--color-text)]', sizeClass, className]}
+	{...rest}
 >
 	<slot />
 </Tag>

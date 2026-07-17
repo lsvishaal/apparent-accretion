@@ -22,6 +22,9 @@ const {
 	width,
 	height
 } = Astro.props;
+
+const isRemote = typeof src === 'string';
+const shouldInferSize = isRemote && !width && !height;
 ---
 
 <AstroImage
@@ -29,6 +32,7 @@ const {
 	alt={alt}
 	width={width}
 	height={height}
+	inferSize={shouldInferSize}
 	loading={priority ? 'eager' : 'lazy'}
 	fetchpriority={priority ? 'high' : 'auto'}
 	class:list={['w-full object-cover', radius && 'rounded-[--radius]', className]}

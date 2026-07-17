@@ -1,12 +1,13 @@
 ---
 import Container from '../ui/Container.astro';
 import { navLinks } from '../../data/nav.ts';
+import { site } from '../../data/site.ts';
 
 interface Props {
 	siteName?: string;
 }
 
-const { siteName = 'Restaurant' } = Astro.props;
+const { siteName = site.name } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
