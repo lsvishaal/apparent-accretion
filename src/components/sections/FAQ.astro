@@ -8,7 +8,7 @@ import { faqItems } from '../../data/faq.ts';
 	{
 		faqItems.map((item, index) => (
 			<>
-				<details class="group py-4">
+				<details class="group py-4" data-animate style={`transition-delay: ${index * 0.05}s`}>
 					<summary class="flex cursor-pointer list-none items-center justify-between text-[color:var(--color-text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-accent)]">
 						<span class="font-medium">{item.question}</span>
 						<span aria-hidden="true" class="transition-transform group-open:rotate-45">+</span>

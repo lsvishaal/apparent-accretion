@@ -4,17 +4,17 @@ import Button from '../ui/Button.astro';
 ---
 
 <div class="rounded-[--radius] bg-[color:var(--color-accent)] px-6 py-16 text-center md:px-16">
-	<Heading level={2} style="color: var(--color-surface);">
+	<Heading level={2} style="color: var(--color-text);" data-animate>
 		Ready for your next table?
 	</Heading>
-	<p class="mx-auto mt-3 max-w-md text-[color:var(--color-surface)]/90">
+	<p class="mx-auto mt-3 max-w-md text-[color:var(--color-text)]/80" data-animate style="transition-delay: 0.1s">
 		Reserve online in under a minute, or call ahead for same-day availability.
 	</p>
-	<div class="mt-8">
+	<div class="mt-8" data-animate style="transition-delay: 0.2s">
 		<Button
 			href="/reservations"
 			size="lg"
-			style="background-color: var(--color-surface); color: var(--color-accent);"
+			style="background-color: var(--color-surface); color: var(--color-text);"
 		>
 			Reserve a Table
 		</Button>

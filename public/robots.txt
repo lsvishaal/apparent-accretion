@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://apparent-accretion.lsvishaal7-cloudflare.workers.dev/sitemap-index.xml

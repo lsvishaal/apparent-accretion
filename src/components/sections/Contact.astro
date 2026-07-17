@@ -9,7 +9,7 @@ import { site } from '../../data/site.ts';
 ---
 
 <Grid columns={{ base: 1, md: 2 }} gap="lg">
-	<Stack gap="md">
+	<Stack gap="md" data-animate>
 		<Heading level={2} size="md">Visit us</Heading>
 		<p class="text-[color:var(--color-muted)]">{site.address}</p>
 		<p class="text-[color:var(--color-muted)]">
@@ -22,12 +22,12 @@ import { site } from '../../data/site.ts';
 		</p>
 	</Stack>
 
-	<form id="contact-form" class="flex flex-col gap-4">
+	<form id="contact-form" class="flex flex-col gap-4" data-animate style="transition-delay: 0.1s">
 		<Input id="contact-name" label="Name" placeholder="Jane Doe" required />
 		<Input id="contact-email" label="Email" type="email" placeholder="jane@example.com" required />
 		<Textarea id="contact-message" label="Message" placeholder="How can we help?" required />
 		<Button type="submit">Send Message</Button>
-		<p id="contact-success" role="status" hidden class="text-[color:var(--color-accent)]">
+		<p id="contact-success" role="status" hidden class="text-[color:var(--color-accent-text)]">
 			Thanks — we'll be in touch soon.
 		</p>
 	</form>

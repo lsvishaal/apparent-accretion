@@ -8,6 +8,10 @@
 	--color-muted: #6b6259;
 	--color-border: #e6ddcf;
 	--color-accent: #b8892b;
+	/* Darker shade of the accent for text on light backgrounds — the base
+	   accent is 3.16:1 against white (fine for large text/backgrounds,
+	   fails WCAG AA's 4.5:1 for body-sized text). Same hue, just accessible. */
+	--color-accent-text: #8a6620;
 
 	/* Spacing scale — 4 8 12 16 24 32 48 64 96 128, no arbitrary values */
 	--spacing-1: 0.25rem; /* 4px */

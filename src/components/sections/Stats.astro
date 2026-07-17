@@ -5,8 +5,8 @@ import { stats } from '../../data/stats.ts';
 
 <Grid columns={{ base: 2, md: 4 }} gap="lg">
 	{
-		stats.map((stat) => (
-			<div class="text-center">
+		stats.map((stat, index) => (
+			<div class="text-center" data-animate style={`transition-delay: ${index * 0.1}s`}>
 				<p class="font-[family-name:var(--font-heading)] text-4xl text-[color:var(--color-accent)]">
 					{stat.value}
 				</p>

@@ -3,15 +3,22 @@ import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 import Navbar from '../components/layout/Navbar.astro';
 import Footer from '../components/layout/Footer.astro';
+import { site } from '../data/site.ts';
 import '../styles/global.css';
 
 interface Props {
 	title: string;
 	description?: string;
+	image?: string;
 }
 
-const { title, description = 'A premium, production-quality business website.' } = Astro.props;
+const {
+	title,
+	description = 'A premium, production-quality business website.',
+	image = site.ogImage.src
+} = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
+const imageURL = new URL(image, Astro.site ?? Astro.url.origin);
 ---
 
 <!doctype html>
@@ -31,6 +38,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin)
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:image" content={imageURL} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={imageURL} />
 		<title>{title}</title>
 		<Font cssVariable="--font-heading" preload />
 		<Font cssVariable="--font-body" preload />

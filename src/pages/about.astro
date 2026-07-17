@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/layout/PageHeader.astro';
 import Section from '../components/ui/Section.astro';
 import Container from '../components/ui/Container.astro';
+import Heading from '../components/ui/Heading.astro';
 import Features from '../components/sections/Features.astro';
 import { site } from '../data/site.ts';
 ---
@@ -32,6 +33,7 @@ import { site } from '../data/site.ts';
 
 	<Section spacing="lg" background="surface">
 		<Container width="wide">
+			<Heading level={2} class="mb-8 text-center" data-animate>What makes us different</Heading>
 			<Features />
 		</Container>
 	</Section>

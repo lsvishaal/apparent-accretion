@@ -6,8 +6,8 @@ import { testimonials } from '../../data/testimonials.ts';
 
 <Grid columns={{ base: 1, md: 3 }} gap="lg">
 	{
-		testimonials.map((testimonial) => (
-			<Card shadow="sm">
+		testimonials.map((testimonial, index) => (
+			<Card shadow="sm" data-animate style={`transition-delay: ${index * 0.1}s`}>
 				<p class="text-[color:var(--color-text)]">&ldquo;{testimonial.quote}&rdquo;</p>
 				<p class="mt-4 text-sm text-[color:var(--color-muted)]">
 					<span class="font-medium text-[color:var(--color-text)]">{testimonial.name}</span>

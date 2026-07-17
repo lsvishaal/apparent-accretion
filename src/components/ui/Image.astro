@@ -8,8 +8,10 @@ interface Props {
 	radius?: boolean;
 	priority?: boolean;
 	class?: string;
+	style?: string;
 	width?: number;
 	height?: number;
+	quality?: number;
 }
 
 const {
@@ -19,12 +21,16 @@ const {
 	radius = true,
 	priority = false,
 	class: className,
+	style,
 	width,
-	height
+	height,
+	quality = 75,
+	...rest
 } = Astro.props;
 
 const isRemote = typeof src === 'string';
 const shouldInferSize = isRemote && !width && !height;
+const mergedStyle = [aspectRatio ? `aspect-ratio: ${aspectRatio}` : '', style].filter(Boolean).join('; ');
 ---
 
 <AstroImage
@@ -32,9 +38,11 @@ const shouldInferSize = isRemote && !width && !height;
 	alt={alt}
 	width={width}
 	height={height}
+	quality={quality}
 	inferSize={shouldInferSize}
 	loading={priority ? 'eager' : 'lazy'}
 	fetchpriority={priority ? 'high' : 'auto'}
 	class:list={['w-full object-cover', radius && 'rounded-[--radius]', className]}
-	style={aspectRatio ? `aspect-ratio: ${aspectRatio}` : undefined}
+	style={mergedStyle || undefined}
+	{...rest}
 />

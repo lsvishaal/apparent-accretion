@@ -6,8 +6,15 @@ import { galleryPhotos } from '../../data/gallery.ts';
 
 <Grid columns={{ base: 1, md: 3 }} gap="md">
 	{
-		galleryPhotos.map((photo) => (
-			<Image src={photo.src} alt={photo.alt} aspectRatio="4/3" class="h-full" />
+		galleryPhotos.map((photo, index) => (
+			<Image
+				src={photo.src}
+				alt={photo.alt}
+				aspectRatio="4/3"
+				class="h-full"
+				data-animate
+				style={`transition-delay: ${(index % 3) * 0.1}s`}
+			/>
 		))
 	}
 </Grid>

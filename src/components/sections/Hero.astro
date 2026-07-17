@@ -12,7 +12,14 @@ const heroPhoto = {
 ---
 
 <div class="relative flex min-h-[70vh] items-center overflow-hidden">
-	<Image src={heroPhoto.src} alt={heroPhoto.alt} priority radius={false} class="absolute inset-0 h-full object-cover" />
+	<Image
+		src={heroPhoto.src}
+		alt={heroPhoto.alt}
+		priority
+		radius={false}
+		quality={55}
+		class="absolute inset-0 h-full object-cover"
+	/>
 	<div class="absolute inset-0 bg-[color:var(--color-text)]/50"></div>
 
 	<Container class="relative z-10">
